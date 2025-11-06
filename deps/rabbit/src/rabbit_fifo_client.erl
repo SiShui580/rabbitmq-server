@@ -955,6 +955,10 @@ get_missing_deliveries(State, From, To, ConsumerTag) ->
     case ra:aux_command(ServerId, Cmd) of
         {ok, Missing} ->
             Missing;
+        {error, {shutdown, delete}} ->
+            ?LOG_DEBUG("~ts: QQ tried to get missing deliveries during delete shutdown",
+                             [?MODULE]),
+            {protocol_error, internal_error, "Queue is being deleted", []};
         {error, Error} ->
             {protocol_error, internal_error, "Cannot query missing deliveries from ~tp: ~tp",
              [ServerId, Error]};
