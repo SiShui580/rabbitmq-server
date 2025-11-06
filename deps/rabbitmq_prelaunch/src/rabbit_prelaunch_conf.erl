@@ -60,17 +60,12 @@ setup(Context) ->
                     #{config_files => ConfigFiles,
                       config_advanced_file => AdvancedConfigFile};
                 undefined when AdvancedConfigFile =/= undefined ->
-                    ?LOG_WARNING(
-                      "Using RABBITMQ_ADVANCED_CONFIG_FILE: ~ts",
+                    ?LOG_DEBUG(
+                      "Ignoring advanced config file because main config file is missing: ~ts",
                       [AdvancedConfigFile],
                       #{domain => ?RMQLOG_DOMAIN_PRELAUNCH}),
-                    Config = load_cuttlefish_config_file(Context,
-                                                         AdditionalConfigFiles,
-                                                         AdvancedConfigFile),
-                    Apps = [App || {App, _} <- Config],
-                    decrypt_config(Apps),
-                    #{config_files => AdditionalConfigFiles,
-                      config_advanced_file => AdvancedConfigFile};
+                    #{config_files => [],
+                      config_advanced_file => undefined};
                 undefined ->
                     #{config_files => [],
                       config_advanced_file => undefined}
